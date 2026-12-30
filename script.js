@@ -1,0 +1,371 @@
+
+    /* ========= ISI FOTO DI SINI =========
+       Taruh foto di folder "foto" (satu folder dengan file HTML ini),
+       lalu tulis: foto:"foto/cynthia.jpg"
+       "pesan" boleh diisi pesan khusus untuk orang tersebut. */
+    const ANGGOTA = [
+      { nama: "Cynthia Eka Anggraeni", foto: "img/foto-01.webp", pesan: "Cynthia, saya selalu melihat kamu sebagai orang yang punya ambisi, kemampuan, dan kesungguhan dalam melakukan sesuatu. Kemampuanmu dalam merangkai kata juga menjadi salah satu hal yang mengesankan. Namun, di balik semua ambisi dan kesibukanmu, saya juga melihat kepedulianmu terhadap teman-teman. Semoga kamu tidak pernah kehilangan semangat untuk mengejar apa yang kamu impikan, dan semoga di tengah perjalanan mengejar kesuksesan, kamu tetap menemukan banyak orang baik yang menemanimu." },
+      { nama: "Aabid Ahmad Zubaid", foto: "img/foto-02.webp", pesan: "Aabid, saya melihat kamu sebagai pribadi yang cerdas dan punya kepedulian besar terhadap orang-orang di sekitarmu. Menurut saya, menjadi pintar adalah hal yang baik, tetapi menggunakan kemampuan itu untuk peduli dan membantu orang lain adalah sesuatu yang jauh lebih berharga. Terima kasih sudah menjadi bagian dari perjalanan ini dan sudah menunjukkan bahwa kepintaran juga bisa berjalan bersama ketulusan. Semoga segala hal baik yang kamu lakukan membawa kamu menuju masa depan yang luar biasa." },
+      { nama: "Vellyandra Dwihana Adrianto", foto: "img/foto-03.webp", pesan: "Velly, salah satu hal yang akan selalu saya ingat dari kamu adalah cara kamu berpikir dan merespons banyak hal dengan positif. Kamu punya pemikiran yang cerdas, tetapi juga punya cara tersendiri untuk membuat suasana menjadi lebih menyenangkan. Terima kasih sudah menjadi salah satu orang yang membawa energi baik di antara kita. Semoga ke depannya kamu selalu dikelilingi hal-hal baik, karena orang sebaik dan sepositif kamu pantas mendapatkan banyak kebahagiaan." },
+      { nama: "Muhammad Nauval Firdaus", foto: "img/foto-04.webp", pesan: "Firdaus, terima kasih sudah menjadi orang yang bisa diandalkan dan sering membantu ketika dibutuhkan. Saya juga salut karena kamu bukan hanya memahami pekerjaan, tetapi punya banyak pengetahuan dan kemampuan di luar hal-hal yang kita kerjakan bersama. Ada banyak hal yang bisa dipelajari dari orang seperti kamu. Semoga semua kemampuan dan kebaikanmu menjadi jalan menuju banyak kesempatan besar ke depannya." },
+      { nama: "Asi Dewiana Sandra Putri", foto: "img/foto-05.webp", pesan: "Asi, saya rasa tidak semua orang punya kemampuan untuk membuat orang lain tertawa hanya dengan hal-hal random yang terkadang bahkan tidak masuk akal. Tapi kamu punya kemampuan itu. Asbun, spontan, dan selalu punya bahan untuk membuat suasana jadi ramai. Terima kasih sudah memberikan banyak tawa dalam perjalanan ini. Jangan berubah, karena dunia selalu membutuhkan orang-orang yang bisa membuat hari orang lain sedikit lebih menyenangkan." },
+      { nama: "Elsa Alia Safinka", foto: "img/foto-06.webp", pesan: "Elsa, mungkin kita tidak selalu banyak berbicara atau menghabiskan waktu dengan obrolan panjang, tetapi saya percaya bahwa kepedulian tidak selalu harus ditunjukkan melalui banyak kata. Ada kebaikan dari caramu memperhatikan orang-orang di sekitarmu. Terima kasih sudah menjadi bagian dari perjalanan ini. Semoga ke depannya kamu selalu menemukan lingkungan yang bisa menghargai ketulusan dan kebaikanmu." },
+      { nama: "Devi Risma Amalia", foto: "img/foto-07.webp", pesan: "Devi, terima kasih karena pernah menjadi salah satu orang yang bisa saya percaya untuk menyimpan cerita. Bagi saya, kepercayaan bukan sesuatu yang sederhana, dan saya menghargai bagaimana kamu bisa menjadi tempat untuk berbagi tanpa harus selalu menghakimi. Saya juga suka bagaimana kamu bisa menempatkan diri, kapan harus bercanda dan kapan harus serius. Mungkin tidak semua cerita sempat saya sampaikan, tetapi saya harap kamu tahu bahwa kehadiranmu sangat berarti bagi saya." },
+      { nama: "Adiba Syaidatun Nisa", foto: "img/foto-08.webp", pesan: "Adiba, terima kasih sudah membawa keceriaan dan suasana menyenangkan selama kita bersama. Ada orang-orang yang kehadirannya mungkin tidak selalu disadari, tetapi ketika mereka tidak ada, suasana terasa berbeda. Saya harap kamu tetap menjadi pribadi yang ceria dan tidak kehilangan senyum yang selama ini menjadi bagian dari dirimu. Semoga kebahagiaan selalu menemukan jalannya untuk datang kepadamu." },
+      { nama: "Ikhda Nisrina Nabila", foto: "img/foto-09.webp", pesan: "Ikhda, si bocil funky yang selalu punya cara random untuk membuat suasana jadi hidup. Entah bagaimana, hal-hal sederhana yang kamu lakukan sering kali berhasil mengundang tawa dan mencairkan suasana. Mungkin nanti kita akan merindukan hal-hal random yang dulu terasa biasa saja. Terima kasih sudah menjadi warna tersendiri dalam perjalanan ini. Jangan pernah kehilangan sisi unik dan menyenangkanmu." },
+      { nama: "Haliyah Salimah", foto: "img/foto-10.webp", pesan: "Haliyah, terima kasih sudah menjadi orang yang selalu memperhatikan banyak hal, bahkan hal-hal kecil yang mungkin sering luput dari perhatian orang lain. Saya melihat kamu sebagai pribadi yang detail, peduli, dan punya kebaikan yang tulus terhadap sesama. Orang seperti kamu mungkin tidak selalu menyadari betapa berharganya kehadirannya bagi orang lain. Semoga kebaikan yang selama ini kamu berikan bisa kembali kepadamu dalam bentuk yang jauh lebih indah." },
+      { nama: "Eunike Stefani Pondalos", foto: "img/foto-11.webp", pesan: "Eunike, saya salut dengan caramu menjalani banyak hal sekaligus dan tetap berusaha menunjukkan keceriaan di tengah kesibukanmu. Saya tahu menjadi orang yang harus menangani banyak hal bukan sesuatu yang mudah, tetapi kamu selalu berusaha menjalaninya. Semoga setelah ini kamu juga tidak lupa memberikan waktu untuk dirimu sendiri, beristirahat, dan menikmati setiap proses yang kamu jalani. Terima kasih sudah menjadi bagian dari cerita ini." },
+      { nama: "Azka Rahman", foto: "img/foto-12.webp", pesan: "Azka, terima kasih sudah menjadi salah satu sumber keramaian dan tawa dalam kebersamaan kita. Rasanya selalu ada saja hal yang bisa kamu lakukan atau katakan untuk membuat suasana lebih hidup. Mungkin suatu saat nanti kita akan berada di tempat yang berbeda, tetapi semoga cerita-cerita lucu dan momen kebersamaan ini tetap menjadi kenangan yang bisa membuat kita tersenyum ketika mengingatnya. Tetaplah menjadi pribadi yang menyenangkan." },
+      { nama: "Briliant Vilendro Kastilong", foto: "img/foto-13.webp", pesan: "Untuk kalian semua, ke mana pun langkah kalian membawa dan sejauh apa pun jarak memisahkan, doa-doa baik saya akan selalu menyertai kalian. Semoga hidup selalu memberikan kebahagiaan, kemudahan, dan hal-hal indah yang pantas kalian dapatkan. Mungkin saya tidak selalu bisa hadir di setiap perjalanan kalian, tetapi percayalah, saya akan selalu memeluk kalian melalui doa, di mana pun kalian berada. Selamanya." }
+    ];
+    // Foto bersama: isi nama file di dalam tanda kutip pertama. Boleh tambah baris.
+    const FOTO_BERSAMA = [
+      ["img/foto-14.webp", "Kami berdiri di sini, tidak tahu akan serindu ini."],
+      ["img/foto-15.webp", "Pelukan yang diam-diam tidak ingin dilepas."],
+      ["img/foto-16.webp", "Cermin itu tidak akan memantulkan kita selengkap ini lagi."],
+      ["img/foto-17.webp", "Tawa konyol ini kelak membuat mata basah."],
+      ["img/foto-18.webp", "Lucu sekali, sampai sakit mengingatnya."],
+      ["img/foto-19.webp", "Pasirnya terlepas, seperti waktu kita."],
+      ["img/foto-20.webp", "Sempit, tapi tidak ada yang ingin keluar dari bingkai."],
+      ["img/foto-21.webp", "Senyum tersembunyi, sedihnya nanti tidak bisa."],
+      ["img/foto-22.webp", "Jalan pulang yang kini tak bisa diulang."],
+      ["img/foto-23.webp", "Antrean yang rela kami tunggu seumur hidup."],
+      ["img/foto-24.webp", "Siapa lagi yang akan menertawakan pose ini?"],
+      ["img/foto-25.webp", "Cemberut saja kami rindukan, apalagi senyumnya."],
+      ["img/foto-26.webp", "Meja yang mungkin tak pernah penuh lagi."],
+      ["img/foto-27.webp", "Hangatnya tertinggal, orangnya berpencar."],
+      ["img/foto-28.webp", "Mangkuk kosong, sebentar lagi kursinya juga."],
+      ["img/foto-29.webp", "Tidak tahu malu, karena merasa sudah di rumah."],
+      ["img/foto-30.webp", "Tatapan itu sudah tahu jawabannya: iya."],
+      ["img/foto-31.webp", "Simpan senyum ini, sebelum jadi kenangan."],
+      ["img/foto-32.webp", "Kertas bisa dibawa pulang. Harinya tidak."],
+      ["img/foto-33.webp", "Kecil di saku, berat di dada."],
+      ["img/foto-34.webp", "Simulasinya selesai. Perpisahannya sungguhan."],
+      ["img/foto-35.webp", "Kami akan lewat lagi, dalam ingatan saja."],
+      ["img/foto-36.webp", "Tali nama dilepas, semoga ikatannya tidak."],
+      ["img/foto-37.webp", "Temuan kecil yang kelak membuat kami menangis."],
+      ["img/foto-38.webp", "Lelah bersama ternyata lebih baik daripada rindu sendiri."],
+      ["img/foto-39.webp", "Langkah berdampingan sebelum arah kita berbeda."],
+      ["img/foto-40.webp", "Satu kelas, lalu satu per satu pergi."],
+      ["img/foto-41.webp", "Lagunya akan terputar lagi, tanpa kalian."],
+      ["img/foto-42.webp", "Di sini suara kami belajar berani. Kini bergetar."],
+      ["img/foto-43.webp", "Layar itu akan mati. Ingatan ini jangan."],
+      ["img/foto-44.webp", "Kursi yang sebentar lagi kembali diam."],
+      ["img/foto-45.webp", "Tertawalah, sebelum tinggal gemanya."],
+      ["img/foto-46.webp", "Satu jepretan untuk menahan yang akan hilang."],
+      ["img/foto-47.webp", "Sibuk yang suatu hari ingin kami ulangi."],
+      ["img/foto-48.webp", "Jedanya singkat. Kebersamaannya juga."],
+      ["img/foto-49.webp", "Natal akan datang lagi. Kita belum tentu."],
+      ["img/foto-50.webp", "Empat senyum yang kelak saling mencari."],
+      ["img/foto-51.webp", "Kesal sebentar, rindunya bertahun-tahun."],
+      ["img/foto-52.webp", "Bangku kayu itu masih ada. Kita tidak."],
+      ["img/foto-53.webp", "Kipasnya dikembalikan, kenangannya tidak bisa."],
+      ["img/foto-54.webp", "Berdua saja sudah cukup membuat rindu."],
+      ["img/foto-55.webp", "Meja akan dibersihkan, seolah kita tak pernah ada."],
+      ["img/foto-56.webp", "Cerita yang menyusul itu belum selesai."],
+      ["img/foto-57.webp", "Rasa itu tak akan sama tanpa kalian."],
+      ["img/foto-58.webp", "Lapar bisa hilang. Rindu ini tidak."],
+      ["img/foto-59.webp", "Kenyang dan senang, belum tahu akan kehilangan."],
+      ["img/foto-60.webp", "Galak sedikit, sayangnya banyak."],
+      ["img/foto-61.webp", "Lingkaran itu akhirnya harus terbuka."],
+      ["img/foto-62.webp", "Suatu hari yang tersisa hanya sunyi."],
+      ["img/foto-63.webp", "Malam itu berakhir. Kami belum rela."],
+      ["img/foto-64.webp", "Hangat yang akan kami cari di tempat lain."],
+      ["img/foto-65.webp", "Senja terakhir selalu terlihat paling indah."]
+    ];
+    const LAGU = { senang: "", sedih: "" };      // opsional, contoh: "lagu/senang.mp3"
+
+    const TEKS = {
+      senang: {
+        judul: "Kami bangga, meski dada ini sesak",
+        cerita: "Hari-hari biasa itu ternyata hadiah. Kami baru tahu harganya ketika waktunya habis.",
+        lirik: "Kursimu di sebelah kursiku\nbesok tinggal kursi saja\nterima kasih pernah duduk di situ\nsampai hari biasa terasa berharga",
+        pesan: ["Terima kasih, pernah membuat hari terasa ringan."]
+      },
+      sedih: {
+        judul: "Lampu menyala, kursi kita mulai kosong",
+        cerita: "Besok tak ada lagi yang memanggil dari meja sebelah. Ruangan itu tetap ada, tapi kita tak lagi berkumpul di sana. Ternyata berpamitan seberat ini.",
+        lirik: "Aku ingin waktu berhenti sebentar\nSupaya pamit tak perlu terdengar\nKursi itu kini diam menunggu\nNamamu masih terngiang di situ\n\nBila jalan kita tak lagi satu\nDoaku tetap pulang kepadamu\nJika nanti kau lupa wajahku\nIngat saja, aku pernah menyayangimu",
+        pesan: ["Aku pura-pura kuat, padahal tidak siap berpisah denganmu.", "Maaf, aku baru sadar kamu seberharga ini saat harus pamit.", "Besok aku masih akan menoleh ke tempat dudukmu.", "Jangan jadi asing, ya. Itu yang paling aku takutkan.", "Terima kasih pernah jadi rumah. Berat sekali melepasmu."]
+      }
+    };
+
+    let mood = "senang", main = false, ini = 0, ctx, keluar, jam, audio;
+    const $ = id => document.getElementById(id);
+    const inisial = n => n.split(" ").slice(0, 2).map(k => k[0]).join("");
+    const pengintai = new IntersectionObserver(d => d.forEach(e => {
+      if (!e.isIntersecting) return;
+      pengintai.unobserve(e.target); e.target.muat();
+    }), { rootMargin: "400px" });
+    function isiFoto(el, src, cadangan) {
+      el.textContent = cadangan;
+      const daftar = [].concat(src || []), tanda = el.tanda = {};
+      const coba = i => {
+        if (!daftar[i]) return;
+        const g = new Image(); g.alt = cadangan || "Foto kenangan";
+        g.onload = () => { if (el.tanda === tanda) { el.replaceChildren(g); el.parentElement.classList.remove("kosong"); } };
+        g.decoding = "async"; g.onerror = () => coba(i + 1); g.src = daftar[i];
+      };
+      if (el.parentElement?.classList.contains("polaroid")) { el.muat = () => coba(0); pengintai.observe(el); }
+      else coba(0);
+    }
+
+    ANGGOTA.forEach((a, i) => {
+      const b = document.createElement("button");
+      b.className = "polaroid";
+      b.innerHTML = '<div class="foto"></div><span></span>';
+      isiFoto(b.firstChild, a.foto, inisial(a.nama));
+      b.lastChild.textContent = a.nama;
+      b.onclick = () => buka(i);
+      $("grid").append(b);
+    });
+    FOTO_BERSAMA.forEach(([src, cerita], i) => {
+      const b = document.createElement("button"), cad = "Foto bersama " + (i + 1);
+      b.className = "polaroid"; b.innerHTML = '<div class="foto"></div><span></span>';
+      isiFoto(b.firstChild, src, cad); b.lastChild.textContent = cerita;
+      b.onclick = () => { lihat(src, cad, cerita); };
+      $("film").append(b);
+    });
+
+    function lihat(src, cad, cerita) { isiFoto($("gFoto"), src, cad); $("gCerita").textContent = cerita; $("besar").showModal(); }
+
+    const ADEGAN = ["Hari pertama kita duduk berjauhan. Andai tahu secepat ini, kita akan mendekat lebih awal.",
+      "Lalu ada yang menitip kopi, ada yang menunggu sebelum makan. Tidak ada yang sadar itu akan dirindukan.",
+      "Di ruang tayang yang gelap, kita diam berdampingan. Diam yang tidak akan terulang.",
+      "Ada makan siang terakhir. Kita tidak tahu yang mana, sampai semuanya lewat.",
+      "Grup chat akan pelan. Satu pesan tak dibalas, lalu tak ada lagi yang mengirim.",
+      "Tapi kamu pernah punya dua belas orang yang menoleh saat kamu diam."];
+    let adg = 0;
+    function munculkan(id, teks) { const el = $(id); el.textContent = teks; el.classList.remove("muncul"); void el.offsetWidth; el.classList.add("muncul"); }
+    function lanjut() { munculkan("adegan", ADEGAN[adg++ % ADEGAN.length]); }
+
+    const SURAT = `Untuk kalian,
+
+Surat ini kutulis berkali-kali. Selalu berhenti di kalimat yang sama: aku belum siap.
+
+Kalau nanti aku hanya tersenyum lalu buru-buru pulang, jangan salah paham. Kalau aku berdiri lebih lama, aku tidak sanggup pergi.
+
+Aku datang untuk belajar. Tidak ada yang memberi tahu bahwa pelajaran tersulitnya adalah meninggalkan orang yang sudah terasa seperti rumah.
+
+Maaf untuk kata yang pernah melukai. Maaf untuk terima kasih yang terlalu sering kutunda. Maaf kalau aku tidak pernah bilang bahwa aku sayang.
+
+Bertahun-tahun nanti mungkin aku lupa tanggalnya, lupa urutan ceritanya. Tapi aku tidak akan lupa rasanya punya kalian.
+
+Kalau suatu malam duniamu terasa berat, ingat bahwa di satu masa, ada ruangan yang lebih hangat karena kamu ada di dalamnya.
+
+Selamat menjalani hidupmu selanjutnya. Berbahagialah, sungguh.
+
+Tapi jangan lupa aku, ya.`;
+    function bukaSurat(btn) {
+      btn.hidden = true; const el = $("surat"); el.style.display = "block"; let i = 0;
+      const t = setInterval(() => { el.textContent = SURAT.slice(0, ++i); if (i >= SURAT.length) clearInterval(t); }, 45);
+    }
+
+    let kosong = 0;
+    ANGGOTA.forEach(a => {
+      const k = a.nama.split(" "), p = k[0] === "Muhammad" ? k[1] : k[0], b = document.createElement("button");
+      b.textContent = p;
+      b.onclick = () => {
+        if (b.classList.contains("pergi")) return;
+        b.classList.add("pergi"); b.dataset.jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); kosong++;
+        munculkan("pamit", kosong < ANGGOTA.length
+          ? p + " berdiri, mendorong kursinya pelan, lalu menoleh. Tidak ada yang sanggup bilang selamat tinggal."
+          : "Semua kursi sudah kosong. Tinggal sunyi yang masih menyebut nama kalian. 🤍");
+      };
+      $("kursi").append(b);
+    });
+
+    function lentera() {
+      const t = $("isi").value.trim(); if (!t) return;
+      const d = document.createElement("div"); d.className = "lentera"; d.textContent = t;
+      d.style.left = 10 + Math.random() * 40 + "vw";
+      d.onanimationend = () => d.remove(); document.body.append(d); $("isi").value = "";
+    }
+    $("kredit").innerHTML = "<div><h3>Dibintangi oleh</h3>" + ANGGOTA.map(a => "<p>" + a.nama + "</p>").join("") + "<br><h3>Lokasi</h3><p>Lembaga Sensor Film</p><br><h3>Terima kasih untuk</h3><p>Bapak, Ibu, dan para mentor</p><p>setiap tawa, lelah, dan revisi</p><br><h3>Selamat menjalani hidup selanjutnya</h3><p>Terbanglah jauh. Tapi jangan lupa,<br>kita pernah saling punya.</p><br><h2>Bersambung...</h2><p>di kesuksesan kita masing-masing</p></div>";
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      const gl = $("kredit"), kr = gl.parentElement; gl.append(gl.firstChild.cloneNode(true));
+      let pos = 0, diam = 0, lalu = 0, tampak = false;
+      new IntersectionObserver(d => tampak = d[0].isIntersecting).observe(kr);
+      ["pointerdown", "pointerup", "wheel", "touchstart", "touchmove", "touchend", "keydown"].forEach(e => kr.addEventListener(e, () => diam = performance.now() + 2500, { passive: true }));
+      const jalan = t => {
+        if (!tampak || document.body.classList.contains("film")) { lalu = t; return requestAnimationFrame(jalan); }
+        const h = gl.lastChild.offsetTop - gl.firstChild.offsetTop, dt = Math.min(t - lalu, 50), manual = t < diam; lalu = t;
+        if (h > 0) {
+          pos = manual ? kr.scrollTop : pos + dt * .03;
+          if (pos >= h) { pos -= h; kr.scrollTop = pos } else if (manual && pos < 1) { pos += h; kr.scrollTop = pos } else if (!manual) kr.scrollTop = pos;
+        }
+        requestAnimationFrame(jalan);
+      };
+      requestAnimationFrame(jalan);
+    }
+
+    function buka(i) {
+      ini = (i + ANGGOTA.length) % ANGGOTA.length;
+      const a = ANGGOTA[ini], p = TEKS[mood].pesan;
+      isiFoto($("pFoto"), a.foto, inisial(a.nama));
+      $("pNama").textContent = a.nama;
+      $("pPesan").textContent = a.pesan || UNTUK[ini % UNTUK.length];
+      if (!$("pop").open) $("pop").showModal();
+    }
+    function suasana(m) {
+      mood = m;
+      document.body.classList.toggle("sedih", m === "sedih");
+      $("bS").classList.toggle("aktif", m === "senang");
+      $("bD").classList.toggle("aktif", m === "sedih");
+      ["judul", "cerita", "lirik"].forEach(k => $(k).textContent = TEKS[m][k]);
+      warna();
+    }
+
+    /* Musik: Web Audio, dengan lagu.mp3 opsional */
+    let master, saring, bus, senyap = false, bar = 0, pudar;
+    const AKOR = [[41, 57, 60, 64, 67], [40, 55, 59, 62, 67], [38, 53, 57, 60, 64], [36, 52, 55, 59, 62]];
+    const vol = () => senyap ? 0 : +$("vol").value;
+    function nada(n, t, d, v, tipe, serang) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = tipe; o.frequency.value = 440 * 2 ** ((n - 69) / 12); o.detune.value = Math.random() * 8 - 4;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + serang); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g).connect(bus); o.start(t); o.stop(t + d);
+    }
+    function warna() { if (ctx) saring.frequency.setTargetAtTime(mood === "sedih" ? 700 : 2400, ctx.currentTime, 1); }
+    function birama() {
+      const a = AKOR[bar++ % 4], t = ctx.currentTime + .05;
+      nada(a[0], t, 7, .12, "sine", 1);
+      a.slice(1).forEach(n => nada(n, t, 7.5, .025, "sawtooth", 2.5));
+      [1, 3, 4, 2].forEach((i, k) => { const w = t + k * 1.5 + .3; nada(a[i] + 12, w, 2.6, .08, "sine", .02); nada(a[i] + 24, w, .9, .015, "sine", .01); });
+    }
+    const berkasLagu = {};
+    const berkas = src => berkasLagu[src] ||= Object.assign(new Audio(), { preload: "auto", loop: true, src });
+    berkas(LAGU.sedih || "lagu.mp3");
+    function putar() {
+      main = true; $("bM").textContent = "Jeda lagu";
+      if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); saring = ctx.createBiquadFilter(); saring.connect(master).connect(ctx.destination); }
+      ctx.resume(); warna(); master.gain.value = vol();
+      bus = ctx.createGain(); bus.connect(saring); birama(); jam = setInterval(birama, 6400);
+      const file = audio = berkas(LAGU[mood] || "lagu.mp3"); file.volume = 0;
+      file.onplaying = () => {
+        file.onplaying = null; // jangan fade ulang setelah buffering
+        let k = 0; clearInterval(pudar); bus.gain.setTargetAtTime(0, ctx.currentTime, 1);
+        pudar = setInterval(() => { k = Math.min(1, k + .05); file.volume = vol() * k; if (k === 1) { clearInterval(pudar); clearInterval(jam); } }, 150);
+      };
+      file.play().catch(() => { });
+    }
+    function henti() {
+      main = false; $("bM").textContent = "Putar lagu"; clearInterval(jam); clearInterval(pudar);
+      if (bus) bus.disconnect(); if (audio) { audio.onplaying = null; audio.pause(); }
+    }
+    function musik() { main ? henti() : putar(); }
+    $("vol").oninput = () => { if (master) master.gain.value = vol(); if (audio) audio.volume = vol(); };
+    $("bSen").onclick = e => { senyap = !senyap; e.target.textContent = senyap ? "Bunyikan" : "Senyapkan"; e.target.setAttribute("aria-pressed", senyap); $("vol").oninput(); };
+    function mulai() { $("pembuka").classList.add("tutup"); filmTerakhir(); }
+
+    const UNTUK = ["Aku sudah menyiapkan kata pamit untukmu, tapi hilang semua saat melihat wajahmu. Yang tersisa cuma satu: jangan pergi dulu.", "Ada hari yang hampir membuatku menyerah. Aku bertahan karena kamu duduk di situ. Besok, aku harus bertahan sendirian.", "Nanti ada cerita lucu, dan aku akan refleks mencarimu. Lalu aku ingat, kamu sudah tidak di sebelahku.", "Maaf, terlalu sering kukira masih ada besok. Sekarang besok itu datang, tanpa kamu di dalamnya.", "Kalau tadi aku banyak bercanda, itu karena diam sedikit saja aku pasti menangis.", "Aku tidak takut kamu pergi jauh. Aku takut suatu hari kita berpapasan, lalu hanya saling tersenyum seperti orang asing.", "Terima kasih sudah menungguku saat aku tertinggal. Kali ini kita sama-sama berjalan, tapi tidak ke arah yang sama.", "Aku akan lupa banyak hal. Tapi suaramu memanggil namaku, semoga itu yang paling terakhir hilang.", "Pergilah dan jadilah hebat.", "Kursimu besok tetap di sana. Aku tidak tahu harus bagaimana setiap kali tidak sengaja menoleh ke arahnya.", "Kita tidak sempat foto berdua sebanyak itu, tidak sempat cerita sampai habis. Ternyata yang paling sakit adalah semua yang belum sempat.", "Kalau suatu malam kamu merasa sendirian, ingat ada yang pernah sangat senang hanya karena kamu datang.", "Aku ingin bilang sampai jumpa. Yang membuat suaraku bergetar, aku tidak tahu kapan jumpa itu ada."];
+    let naskah = [], no = 0, jeda, rekaman;
+    function filmTerakhir() {
+      document.body.classList.add("film");
+      if (mood !== "sedih") suasana("sedih");
+      if (!main) putar();
+      const t = teks => ({ teks });
+      naskah = [t("Letakkan dulu semua yang kamu pegang.\nLihat baik-baik. Mungkin ini terakhir kalinya kita lengkap."),
+      t("Dulu, tiga belas orang asing masuk ke cerita yang sama."),
+      t("Tidak ada yang berjanji akan saling menyayangi.\nItu terjadi begitu saja."),
+      ...ANGGOTA.map((a, i) => ({ nama: a.nama, teks: a.pesan || UNTUK[i % UNTUK.length], foto: a.foto, cad: inisial(a.nama), suara: a.suara })),
+      ...[
+        t("Lima tahun dari sekarang, kamu menemukan satu foto lama."),
+        t("Kamu memperbesarnya.\nMencari wajah mereka satu per satu."),
+        t("Kamu rela menukar banyak hal demi mengulang satu hari saja.\nSatu makan siang. Satu obrolan sore."),
+        t("Tapi hari itu tidak bisa diputar ulang."),
+        t("Hari itu adalah hari ini.\nDan sebentar lagi selesai."),
+        t("Jadi sebelum pulang, lihat orang di sebelahmu.\nPegang tangannya. Katakan yang selama ini kamu tahan."),
+        t("Terima kasih sudah bertahan bersama.\nKami bangga. Sungguh bangga."),
+        t("Selamat jalan, Batch 4.\nBerbahagialah, walau bukan lagi bersama kami.\nKursimu boleh kosong.\nTempatmu di hati kami tidak. 🤍")].map(x => ({ ...x, foto: FOTO_BERSAMA[0][0], cad: "Foto bersama di LSF Corner", penutup: true }))];
+      no = 0; $("bioskop").classList.add("buka"); adeganFilm();
+    }
+    const siap = new Map();
+    function ambilFoto(src, alt) {
+      let g = siap.get(src);
+      if (!g) { g = new Image(); g.src = src; g.decode?.().catch(() => { }); siap.set(src, g); }
+      g.alt = alt;
+      return g;
+    }
+    function adeganFilm() {
+      clearTimeout(jeda); if (rekaman) { rekaman.onended = null; rekaman.pause(); rekaman = null; }
+      const n = naskah[no++]; if (!n) return tutupFilm();
+      const f = $("bFoto"), tetap = n.penutup && f.classList.contains("corner") && !f.hidden;
+      f.hidden = n.cad === undefined;
+      f.classList.toggle("lebar", !n.nama);
+      f.classList.toggle("corner", !!n.penutup);
+      if (!f.hidden && !tetap) { f.replaceChildren(ambilFoto(n.foto, n.cad)); f.classList.remove("muncul"); void f.offsetWidth; f.classList.add("muncul"); }
+      if (naskah[no]?.foto) ambilFoto(naskah[no].foto, naskah[no].cad);
+      munculkan("bNama", n.nama || ""); munculkan("bTeks", n.teks);
+      const lanjutkan = ms => { clearTimeout(jeda); if (no < naskah.length) jeda = setTimeout(adeganFilm, ms); };
+      if (n.suara) {
+        rekaman = new Audio(n.suara); rekaman.onended = () => lanjutkan(1500);
+        rekaman.play().catch(() => lanjutkan(7000));
+      } else lanjutkan(Math.max(9000, n.teks.length * 65));
+    }
+    function tutupFilm() {
+      clearTimeout(jeda); if (rekaman) { rekaman.onended = null; rekaman.pause(); }
+      $("bioskop").classList.remove("buka");
+      document.body.classList.remove("film");
+      suasana("sedih");
+    }
+    function stempel() {
+      $("cap").classList.add("kena");
+      for (let i = 0; i < 30; i++)jatuhkan();
+    }
+    function jatuhkan() {
+      const s = document.createElement("span");
+      s.className = "jatuh";
+      s.textContent = mood === "senang" ? ["🌼", "✨", "🧡"][Math.random() * 3 | 0] : ["🍂", "💧"][Math.random() * 2 | 0];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 5 + Math.random() * 6 + "s";
+      s.onanimationend = () => s.remove();
+      document.body.append(s);
+    }
+    let sisa = 100, tik;
+    function mulaiTahan() {
+      if (tik || sisa <= 0) return;
+      tik = setInterval(() => {
+        sisa = Math.max(0, sisa - 1); $("sisa").style.width = sisa + "%";
+        const k = { 97: "Tahan. Jangan dulu selesai.", 70: "Waktunya tetap berjalan.", 45: "Tawa itu, wajah-wajah itu, pelan-pelan jadi kenangan.", 20: "Sebentar lagi. Sudah bilang terima kasih?" }[sisa];
+        if (k) munculkan("kataTahan", k);
+        if (!sisa) { lepas(); munculkan("kataTahan", "Sekuat apa pun kita menahannya, hari ini tetap selesai. Tapi tidak ada yang bisa menghapus bahwa kita pernah bersama."); $("tahan").textContent = "Kita pernah ada di sini"; }
+      }, 120);
+    }
+    function lepas() {
+      if (!tik) return; clearInterval(tik); tik = null;
+      if (sisa) munculkan("kataTahan", "Kamu boleh melepas. Waktu pun tidak menunggu.");
+    }
+    const th = $("tahan");
+    th.onpointerdown = mulaiTahan; th.onpointerup = th.onpointerleave = th.onpointercancel = th.onblur = lepas;
+    th.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); mulaiTahan(); } };
+    th.onkeyup = lepas; th.oncontextmenu = e => e.preventDefault();
+    ANGGOTA.forEach(a => {
+      const li = document.createElement("li"), g = new Image(), n = document.createElement("span"), h = document.createElement("b");
+      g.loading = "lazy"; g.decoding = "async"; g.src = a.foto; g.alt = ""; n.textContent = a.nama; h.textContent = "Hadir";
+      li.append(g, n, h); $("aDaftar").append(li);
+    });
+    const tunggu = ms => new Promise(r => setTimeout(r, ms));
+    $("aMulai").onclick = async e => {
+      const tombol = e.target, baris = [...$("aDaftar").children];
+      tombol.disabled = true; $("aFoto").hidden = true; $("aKata").textContent = "";
+      baris.forEach(li => li.className = "");
+      for (const li of baris) {
+        li.classList.add("panggil");
+        const k = $("aDaftar").getBoundingClientRect();
+        if (k.top < innerHeight && k.bottom > 0 && !document.body.classList.contains("film")) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        await tunggu(900); li.classList.add("hadir"); await tunggu(700);
+      }
+      await tunggu(800); munculkan("aKata", "Tiga belas. Lengkap.");
+      await tunggu(3500); munculkan("aKata", "Besok, nama-nama ini tidak akan dipanggil berurutan lagi.");
+      await tunggu(4500); munculkan("aKata", "Tapi hari ini kita semua menjawab.\nHadir. Bersama. Sampai akhir.");
+      $("aFoto").firstElementChild.src = FOTO_BERSAMA[0][0]; $("aFoto").hidden = false;
+      $("aFoto").classList.add("muncul");
+      tombol.disabled = false; tombol.textContent = "Panggil sekali lagi";
+    };
+    suasana("sedih");
+    $("awal").src = FOTO_BERSAMA[0][0];
+    $("bNext").onclick = e => { e.stopPropagation(); adeganFilm(); };
+    $("bPrev").onclick = e => { e.stopPropagation(); no = Math.max(0, no - 2); adeganFilm(); };
+    addEventListener("keydown", e => { if (!$("bioskop").classList.contains("buka")) return; if (e.key === "Escape") tutupFilm(); if (e.key === "ArrowRight") adeganFilm(); if (e.key === "ArrowLeft") $("bPrev").click(); });
+  
